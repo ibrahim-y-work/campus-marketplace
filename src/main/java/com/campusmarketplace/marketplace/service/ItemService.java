@@ -1,11 +1,16 @@
 package com.campusmarketplace.marketplace.service;
 
 import com.campusmarketplace.marketplace.dto.ItemRegistrationRequest;
+import com.campusmarketplace.marketplace.dto.ItemResponse;
 import com.campusmarketplace.marketplace.entity.Item;
 import com.campusmarketplace.marketplace.entity.User;
 import com.campusmarketplace.marketplace.repository.ItemRepository;
 import com.campusmarketplace.marketplace.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -75,6 +80,18 @@ public class ItemService{
     public Item getItemById(UUID id){
         return itemRepository.findById(id).orElseThrow(()->
                 new RuntimeException("Item doesn't exist"));
+    }
+
+    @Transactional(readOnly = true)
+    public Page<ItemResponse> getAllItems(int pageNum, String sortingDir, String columnToSort, int pageSize){
+        Sort sort=sortingDir.equalsIgnoreCase(Sort.Direction.ASC.name()) ?
+                Sort.by(columnToSort).ascending() : Sort.by(columnToSort).descending();
+
+        Pageable pageable= PageRequest.of(pageNum,pageSize,sort);
+
+        Page<Item> itemPage=itemRepository.findAll(pageable);
+        return itemPage.map(ItemResponse::fromEntity);
+
     }
 
 }

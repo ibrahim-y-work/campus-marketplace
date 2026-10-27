@@ -1,6 +1,7 @@
 package com.campusmarketplace.marketplace.restcontroller;
 
 import com.campusmarketplace.marketplace.dto.ItemOptionRegistrationRequest;
+import com.campusmarketplace.marketplace.dto.ItemOptionResponse;
 import com.campusmarketplace.marketplace.entity.ItemOption;
 import com.campusmarketplace.marketplace.service.ItemOptionService;
 import com.campusmarketplace.marketplace.service.ItemService;
@@ -24,16 +25,18 @@ public class ItemOptionRestController {
 
     // add
     @PostMapping
-    public ResponseEntity<ItemOption> addItemOption(@Valid @RequestBody ItemOptionRegistrationRequest request){
+    public ResponseEntity<ItemOptionResponse> addItemOption(@Valid @RequestBody ItemOptionRegistrationRequest request){
         ItemOption theItemOption=itemOptionService.addItemOption(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(theItemOption);
+        ItemOptionResponse itemOptionResponse=ItemOptionResponse.fromEntity(theItemOption);
+        return ResponseEntity.status(HttpStatus.CREATED).body(itemOptionResponse);
     }
 
     // update
     @PutMapping("/{id}")
-    public ResponseEntity<ItemOption> updateItemOption(@PathVariable UUID id, @Valid @RequestBody ItemOptionRegistrationRequest request){
+    public ResponseEntity<ItemOptionResponse> updateItemOption(@PathVariable UUID id, @Valid @RequestBody ItemOptionRegistrationRequest request){
         ItemOption theItemOption=itemOptionService.updateItemOption(id,request);
-        return ResponseEntity.status(HttpStatus.OK).body(theItemOption);
+        ItemOptionResponse itemOptionResponse=ItemOptionResponse.fromEntity(theItemOption);
+        return ResponseEntity.status(HttpStatus.OK).body(itemOptionResponse);
     }
 
     // delete
@@ -44,9 +47,10 @@ public class ItemOptionRestController {
     }
     // read
     @GetMapping("/{id}")
-    public ResponseEntity<ItemOption> getItemOption(@PathVariable UUID id){
-        ItemOption itemOption=itemOptionService.getItemOptionById(id);
-        return ResponseEntity.status(HttpStatus.OK).body(itemOption);
+    public ResponseEntity<ItemOptionResponse> getItemOption(@PathVariable UUID id){
+        ItemOption theItemOption=itemOptionService.getItemOptionById(id);
+        ItemOptionResponse itemOptionResponse=ItemOptionResponse.fromEntity(theItemOption);
+        return ResponseEntity.status(HttpStatus.OK).body(itemOptionResponse);
     }
 
 }

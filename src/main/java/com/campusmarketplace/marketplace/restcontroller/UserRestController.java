@@ -1,6 +1,7 @@
 package com.campusmarketplace.marketplace.restcontroller;
 
 import com.campusmarketplace.marketplace.dto.UserRegistrationRequest;
+import com.campusmarketplace.marketplace.dto.UserResponse;
 import com.campusmarketplace.marketplace.entity.User;
 import com.campusmarketplace.marketplace.service.UserService;
 import jakarta.validation.Valid;
@@ -10,6 +11,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
+
+import static com.campusmarketplace.marketplace.dto.UserResponse.fromEntity;
 
 @RestController
 @RequestMapping("api/v1/users")
@@ -22,15 +25,17 @@ public class UserRestController {
     }
 
     @PostMapping
-    public ResponseEntity<User> addUser(@Valid @RequestBody UserRegistrationRequest request){
+    public ResponseEntity<UserResponse> addUser(@Valid @RequestBody UserRegistrationRequest request){
         User theUser=userService.addUser(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(theUser);
+        UserResponse theUserResponse=fromEntity(theUser);
+        return ResponseEntity.status(HttpStatus.CREATED).body(theUserResponse);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<User> updateUser(@PathVariable UUID id, @Valid @RequestBody UserRegistrationRequest request){
+    public ResponseEntity<UserResponse> updateUser(@PathVariable UUID id, @Valid @RequestBody UserRegistrationRequest request){
         User theUser=userService.updateUser(id,request);
-        return ResponseEntity.status(HttpStatus.OK).body(theUser);
+        UserResponse theUserResponse=fromEntity(theUser);
+        return ResponseEntity.status(HttpStatus.OK).body(theUserResponse);
     }
 
     @DeleteMapping("/{id}")
@@ -40,8 +45,9 @@ public class UserRestController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<User> getUser(@PathVariable UUID id){
+    public ResponseEntity<UserResponse> getUser(@PathVariable UUID id){
         User theUser=userService.getUserById(id);
-        return ResponseEntity.status(HttpStatus.OK).body(theUser);
+        UserResponse theUserResponse=fromEntity(theUser);
+        return ResponseEntity.status(HttpStatus.OK).body(theUserResponse);
     }
 }

@@ -2,8 +2,10 @@ package com.campusmarketplace.marketplace.service;
 
 import com.campusmarketplace.marketplace.dto.UserRegistrationRequest;
 import com.campusmarketplace.marketplace.entity.User;
+import com.campusmarketplace.marketplace.enums.Role;
 import com.campusmarketplace.marketplace.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,11 +15,14 @@ import java.util.UUID;
 @Service
 public class UserService {
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Autowired
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
+
 
     private User convertDTOToUser(UserRegistrationRequest user){
         User realUser=new User();
@@ -25,6 +30,8 @@ public class UserService {
         realUser.setLastName(user.getLastName());
         realUser.setEmail(user.getEmail());
         realUser.setPhone(user.getPhone());
+        realUser.setPassword(passwordEncoder.encode(user.getPassword()));
+        realUser.setRole(Role.USER);
         return realUser;
     }
     @Transactional
