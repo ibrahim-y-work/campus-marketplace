@@ -26,14 +26,8 @@ public class SecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
 
-                        .requestMatchers(HttpMethod.POST, "/api/v1/users").permitAll()
-
-                        .requestMatchers(HttpMethod.GET, "/api/v1/items/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/item-options/**").permitAll()
-
-                        .anyRequest().authenticated()
+                        .anyRequest().permitAll()
                 )
                 .httpBasic(withDefaults());
 
