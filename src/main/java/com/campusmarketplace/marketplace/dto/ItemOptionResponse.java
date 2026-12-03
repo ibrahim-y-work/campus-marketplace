@@ -1,7 +1,7 @@
 package com.campusmarketplace.marketplace.dto;
 
 import com.campusmarketplace.marketplace.entity.ItemOption;
-import java.math.BigDecimal; // لو بتستخدم BigDecimal للسعر
+import java.math.BigDecimal;
 import java.util.UUID;
 
 public record ItemOptionResponse(

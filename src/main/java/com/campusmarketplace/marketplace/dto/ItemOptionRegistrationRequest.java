@@ -3,6 +3,8 @@ package com.campusmarketplace.marketplace.dto;
 
 import com.campusmarketplace.marketplace.enums.ItemOptionStatus;
 import com.campusmarketplace.marketplace.enums.OptionType;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
@@ -18,7 +20,9 @@ public class ItemOptionRegistrationRequest {
     @NotNull(message = "Item Option Status is required")
     private ItemOptionStatus status;
 
-    @NotNull(message = "Price is required")
+    // Optional: only SELL options need a price (checked in ItemOptionService)
+    @DecimalMin(value = "0.0", message = "Price cannot be negative")
+    @Digits(integer = 8, fraction = 2, message = "Price must have at most 8 integer digits and 2 decimals")
     private BigDecimal price;
 
     // Constructors

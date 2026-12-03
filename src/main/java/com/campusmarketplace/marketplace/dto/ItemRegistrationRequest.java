@@ -5,6 +5,7 @@ import com.campusmarketplace.marketplace.enums.Condition;
 import com.campusmarketplace.marketplace.enums.ItemStatus;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.util.UUID;
 
@@ -14,9 +15,11 @@ public class ItemRegistrationRequest {
     private UUID ownerId;
 
     @NotBlank(message = "Name is required and cannot be empty")
+    @Size(max = 120, message = "Name must be at most 120 characters")
     private String name;
 
     @NotBlank(message = "Description is required and cannot be empty")
+    @Size(max = 2000, message = "Description must be at most 2000 characters")
     private String description;
 
     @NotNull(message = "Status is required")

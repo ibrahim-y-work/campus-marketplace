@@ -26,30 +26,30 @@ public class Item {
     @JoinColumn(name = "owner_id", nullable = false)
     private User owner;
 
-    @Column(name="name")
+    @Column(name="name", nullable = false, length = 120)
     private String name;
 
-    @Column(name="description")
+    @Column(name="description", nullable = false, length = 2000)
     private String description;
 
-    @Column(name="status")
+    @Column(name="status", nullable = false)
     @Enumerated(EnumType.STRING)
     private ItemStatus itemStatus;
 
-    @Column(name="condition")
+    @Column(name="condition", nullable = false)
     @Enumerated(EnumType.STRING)
     private Condition condition;
 
-    @Column(name = "category")
+    @Column(name = "category", nullable = false)
     @Enumerated(EnumType.STRING)
     private Category category;
 
     @CreatedDate
-    @Column(name="created_at")
+    @Column(name="created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     @LastModifiedDate
-    @Column(name="updated_at")
+    @Column(name="updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
 

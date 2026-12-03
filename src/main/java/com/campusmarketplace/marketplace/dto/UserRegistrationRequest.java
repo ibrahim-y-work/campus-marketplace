@@ -7,14 +7,19 @@ import jakarta.validation.constraints.Size;
 public class UserRegistrationRequest {
 
     @NotBlank(message = "First name is required and cannot be empty")
+    @Size(max = 50, message = "First name must be at most 50 characters")
     private String firstName;
 
     @NotBlank(message = "Last name is required and cannot be empty")
+    @Size(max = 50, message = "Last name must be at most 50 characters")
     private String lastName;
 
     @NotBlank(message = "Email is required")
     @Email(message = "Email format is invalid")
+    @Size(max = 254, message = "Email must be at most 254 characters")
     private String email;
+
+    @Size(max = 20, message = "Phone must be at most 20 characters")
     private String phone;
 
     @NotBlank(message = "Password is required")
